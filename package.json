@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --target=es2022 --minify --legal-comments=inline --outfile=assets/js/site.js"
+  },
+  "dependencies": {
+    "@m3e/web": "2.14.1",
+    "lit": "3.3.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

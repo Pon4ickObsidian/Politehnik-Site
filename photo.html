@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Фотоальбом — Высший колледж «Политехник»</title>
+  <meta name="description" content="Фотоальбом Высшего колледжа «Политехник»: события, спорт, волонтёрство и студенческая жизнь.">
+  <meta name="theme-color" content="#2a5d8f">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/logo.png">
+  <link rel="preload" href="assets/fonts/symbols/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>try{var t=sessionStorage.getItem("theme");if(!t)t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+</head>
+<body>
+  <m3e-theme color="#204fc3" variant="vibrant" motion="expressive" strong-focus>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <header class="app-bar">
+    <m3e-app-bar size="small" class="container" for="page-scroll">
+      <a slot="title" class="brand" href="index.html" aria-label="Высший колледж «Политехник» — на главную">
+        <img class="brand-logo" src="assets/img/logo.png" alt width="44" height="44" decoding="async">
+        <span class="brand-text">
+          <span class="brand-title">Высший колледж «Политехник»</span>
+          <span class="brand-subtitle">ПГТУ · Йошкар-Ола</span>
+        </span>
+      </a>
+      <m3e-icon-button class="nav-toggle" slot="trailing" type="button" aria-controls="sections" aria-expanded="false" aria-label="Разделы сайта: Фото"><span class="material-symbols-outlined" aria-hidden="true">menu</span></m3e-icon-button>
+      <nav class="primary-nav" slot="trailing" id="sections" aria-label="Основная навигация">
+        <m3e-button class="nav-link" variant="text" href="index.html">Главная</m3e-button>
+        <m3e-button class="nav-link" variant="text" href="about.html">О колледже</m3e-button>
+        <m3e-button class="nav-link" variant="text" href="students.html">Студентам</m3e-button>
+        <m3e-button class="nav-link" variant="text" href="applicants.html">Абитуриентам</m3e-button>
+        <m3e-button class="nav-link" variant="tonal" href="photo.html" aria-current="page">Фото</m3e-button>
+        <m3e-button class="nav-link" variant="text" href="contacts.html">Контакты</m3e-button>
+      </nav>
+      <div class="app-bar__actions" slot="trailing">
+        <m3e-icon-button href="https://volgatech.net/" target="_blank" rel="noopener" aria-label="Перейти на сайт ПГТУ">
+          <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+        </m3e-icon-button>
+        <m3e-icon-button type="button" data-theme-toggle aria-label="Включить тёмную тему">
+          <span class="material-symbols-outlined" aria-hidden="true" data-theme-icon>dark_mode</span>
+        </m3e-icon-button>
+      </div>
+    </m3e-app-bar>
+  </header>
+  <div class="page-scroll" id="page-scroll">
+  <main id="main" tabindex="-1">
+    <div class="container">
+      <header class="page-head">
+        <m3e-shape name="4-sided-cookie" aria-hidden="true"><span class="material-symbols-outlined">photo_library</span></m3e-shape>
+        <p class="label-large muted">Фотоальбом</p>
+        <h1 class="display-medium">Жизнь колледжа</h1>
+        <p class="body-large muted">События, спорт, волонтёрство и студенческие инициативы. Нажмите на фотографию, чтобы открыть её крупнее.</p>
+      </header>
+
+      <section class="section" aria-labelledby="gallery-title">
+        <div class="section-head">
+          <div>
+            <h2 id="gallery-title" class="headline-large">Медиагалерея</h2>
+          </div>
+          <m3e-button href="https://politehnik.volgatech.net/photo/" target="_blank" rel="noopener" variant="text">
+            <span>Все альбомы</span>
+            <span class="material-symbols-outlined" aria-hidden="true" slot="trailing-icon">open_in_new</span>
+          </m3e-button>
+        </div>
+
+        <div class="toolbar">
+          <m3e-filter-chip-set id="gallery-filters" aria-label="Фильтр фотографий по теме">
+            <m3e-filter-chip data-filter="all" selected>Все</m3e-filter-chip>
+            <m3e-filter-chip data-filter="events">События</m3e-filter-chip>
+            <m3e-filter-chip data-filter="sport">Спорт</m3e-filter-chip>
+            <m3e-filter-chip data-filter="volunteer">Волонтёрство</m3e-filter-chip>
+          </m3e-filter-chip-set>
+        </div>
+
+        <p class="results-status" id="gallery-status" role="status" aria-live="polite"></p>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <m3e-card variant="filled" actionable class="gallery-item" data-category="events" data-caption="С праздником, любимый город!">
+            <img src="assets/img/gallery-1.jpg" alt="С праздником, любимый город!" loading="lazy" width="400" height="300">
+            <span class="gallery-caption">С праздником, любимый город!</span>
+          </m3e-card>
+          <m3e-card variant="filled" actionable class="gallery-item" data-category="volunteer" data-caption="Волонтёры на чемпионате МЧС России">
+            <img src="assets/img/gallery-2.jpg" alt="Волонтёры на чемпионате МЧС России" loading="lazy" width="400" height="300">
+            <span class="gallery-caption">Волонтёры на чемпионате МЧС России</span>
+          </m3e-card>
+          <m3e-card variant="filled" actionable class="gallery-item" data-category="events" data-caption="Игры народов мира">
+            <img src="assets/img/gallery-3.jpg" alt="Игры народов мира" loading="lazy" width="400" height="300">
+            <span class="gallery-caption">Игры народов мира</span>
+          </m3e-card>
+          <m3e-card variant="filled" actionable class="gallery-item" data-category="events" data-caption="Молодёжный форум «МолодЙошка»">
+            <img src="assets/img/gallery-4.jpg" alt="Молодёжный форум «МолодЙошка»" loading="lazy" width="400" height="300">
+            <span class="gallery-caption">Молодёжный форум «МолодЙошка»</span>
+          </m3e-card>
+          <m3e-card variant="filled" actionable class="gallery-item" data-category="sport" data-caption="Победители регионального этапа чемпионата">
+            <img src="assets/img/gallery-5.jpg" alt="Победители регионального этапа чемпионата" loading="lazy" width="400" height="300">
+            <span class="gallery-caption">Победители регионального этапа</span>
+          </m3e-card>
+          <m3e-card variant="filled" actionable class="gallery-item" data-category="events" data-caption="Молодёжный форум ПФО «Метеор»">
+            <img src="assets/img/gallery-6.jpg" alt="Молодёжный форум ПФО «Метеор»" loading="lazy" width="400" height="300">
+            <span class="gallery-caption">Молодёжный форум ПФО «Метеор»</span>
+          </m3e-card>
+          <m3e-card variant="filled" actionable class="gallery-item" data-category="events" data-caption="День встречи выпускников ПГТУ">
+            <img src="assets/img/gallery-7.jpg" alt="День встречи выпускников ПГТУ" loading="lazy" width="400" height="300">
+            <span class="gallery-caption">День встречи выпускников ПГТУ</span>
+          </m3e-card>
+          <m3e-card variant="filled" actionable class="gallery-item" data-category="events" data-caption="Федеральный Сабантуй-2024">
+            <img src="assets/img/gallery-8.jpg" alt="Федеральный Сабантуй-2024" loading="lazy" width="400" height="300">
+            <span class="gallery-caption">Федеральный Сабантуй-2024</span>
+          </m3e-card>
+        </div>
+
+        <div class="empty-state" id="gallery-empty" hidden>
+          <span class="material-symbols-outlined" aria-hidden="true">photo_library</span>
+          <p class="title-medium">В этой подборке пока нет фотографий</p>
+          <p class="body-medium mt-8">Выберите другую тему.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Высший колледж «Политехник» — на главную">
+          <img class="brand-logo" src="assets/img/logo.png" alt width="44" height="44" decoding="async">
+          <span class="brand-text">
+            <span class="brand-title">Высший колледж «Политехник»</span>
+            <span class="brand-subtitle">ПГТУ · Йошкар-Ола</span>
+          </span>
+        </a>
+        <p>Структурное подразделение Поволжского государственного технологического университета.</p>
+      </div>
+      <nav class="footer-col" aria-label="Разделы сайта">
+        <h2>Разделы</h2>
+        <ul>
+          <li><a href="about.html">О колледже</a></li>
+          <li><a href="students.html">Студентам</a></li>
+          <li><a href="applicants.html">Абитуриентам</a></li>
+          <li><a href="photo.html">Фотоальбом</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h2>Поступление</h2>
+        <ul>
+          <li><a href="applicants.html">Приёмная комиссия</a></li>
+          <li><a href="applicants.html#specialties">Специальности</a></li>
+          <li><a href="applicants.html#documents">Документы</a></li>
+          <li><a href="students.html#schedule">Расписание</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Контакты</h2>
+        <ul>
+          <li><a href="tel:+78362730033">(8362) 73-00-33</a></li>
+          <li><a href="tel:+78362682913">(8362) 68-29-13</a></li>
+          <li><a href="mailto:vkp@volgatech.net">vkp@volgatech.net</a></li>
+          <li><a href="https://vk.com/vkpolitehnik" target="_blank" rel="noopener">ВКонтакте</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2006–2026 Поволжский государственный технологический университет, ФГБОУ ВО «ПГТУ».</p>
+      <p>При использовании материалов ссылка на сайт обязательна.</p>
+    </div>
+  </footer>
+  </div>
+  <m3e-dialog id="lightbox" dismissible close-label="Закрыть">
+    <h2 slot="header" id="lightbox-title" class="title-large">Просмотр фотографии</h2>
+    <img class="lightbox-image" id="lightbox-image" alt>
+    <div class="photo-controls">
+      <m3e-icon-button variant="tonal" type="button" data-move="-1" aria-label="Предыдущее фото"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span></m3e-icon-button>
+      <p class="body-medium" id="lightbox-caption" aria-live="polite"></p>
+      <m3e-icon-button variant="tonal" type="button" data-move="1" aria-label="Следующее фото"><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></m3e-icon-button>
+    </div>
+  </m3e-dialog>
+  <m3e-nav-bar aria-label="Быстрая навигация" mode="compact">
+    <m3e-nav-item href="index.html">
+      <span class="material-symbols-outlined" aria-hidden="true" slot="icon">home</span>
+      <span>Главная</span>
+    </m3e-nav-item>
+    <m3e-nav-item href="students.html">
+      <span class="material-symbols-outlined" aria-hidden="true" slot="icon">groups</span>
+      <span>Студентам</span>
+    </m3e-nav-item>
+    <m3e-nav-item href="applicants.html">
+      <span class="material-symbols-outlined" aria-hidden="true" slot="icon">school</span>
+      <span>Приём</span>
+    </m3e-nav-item>
+    <m3e-nav-item href="contacts.html">
+      <span class="material-symbols-outlined" aria-hidden="true" slot="icon">call</span>
+      <span>Контакты</span>
+    </m3e-nav-item>
+  </m3e-nav-bar>
+  </m3e-theme>
+
+  <script src="assets/js/site.js" defer></script>
+
+</body></html>

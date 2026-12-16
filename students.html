@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Студентам — Высший колледж «Политехник»</title>
+  <meta name="description" content="Студентам Высшего колледжа «Политехник»: расписание занятий, учебный график, правила, студенческий совет, спорт и психологическая помощь.">
+  <meta name="theme-color" content="#2a5d8f">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/logo.png">
+  <link rel="preload" href="assets/fonts/symbols/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>try{var t=sessionStorage.getItem("theme");if(!t)t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+</head>
+<body>
+  <m3e-theme color="#204fc3" variant="vibrant" motion="expressive" strong-focus>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <header class="app-bar">
+    <m3e-app-bar size="small" class="container" for="page-scroll">
+      <a slot="title" class="brand" href="index.html" aria-label="Высший колледж «Политехник» — на главную">
+        <img class="brand-logo" src="assets/img/logo.png" alt width="44" height="44" decoding="async">
+        <span class="brand-text">
+          <span class="brand-title">Высший колледж «Политехник»</span>
+          <span class="brand-subtitle">ПГТУ · Йошкар-Ола</span>
+        </span>
+      </a>
+      <m3e-icon-button class="nav-toggle" slot="trailing" type="button" aria-controls="sections" aria-expanded="false" aria-label="Разделы сайта"><span class="material-symbols-outlined" aria-hidden="true">menu</span></m3e-icon-button>
+      <nav class="primary-nav" slot="trailing" id="sections" aria-label="Основная навигация">
+        <m3e-button class="nav-link" variant="text" href="index.html">Главная</m3e-button>
+        <m3e-button class="nav-link" variant="text" href="about.html">О колледже</m3e-button>
+        <m3e-button class="nav-link" variant="tonal" href="students.html" aria-current="page">Студентам</m3e-button>
+        <m3e-button class="nav-link" variant="text" href="applicants.html">Абитуриентам</m3e-button>
+        <m3e-button class="nav-link" variant="text" href="photo.html">Фото</m3e-button>
+        <m3e-button class="nav-link" variant="text" href="contacts.html">Контакты</m3e-button>
+      </nav>
+      <div class="app-bar__actions" slot="trailing">
+        <m3e-icon-button href="https://volgatech.net/" target="_blank" rel="noopener" aria-label="Перейти на сайт ПГТУ">
+          <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+        </m3e-icon-button>
+        <m3e-icon-button type="button" data-theme-toggle aria-label="Включить тёмную тему">
+          <span class="material-symbols-outlined" aria-hidden="true" data-theme-icon>dark_mode</span>
+        </m3e-icon-button>
+      </div>
+    </m3e-app-bar>
+  </header>
+  <div class="page-scroll" id="page-scroll">
+  <main id="main" tabindex="-1">
+    <div class="container">
+      <header class="page-head">
+        <m3e-shape name="flower" aria-hidden="true"><span class="material-symbols-outlined">groups</span></m3e-shape>
+        <p class="label-large muted">Студентам</p>
+        <h1 class="display-medium">Учёба и студенческая жизнь</h1>
+        <nav class="md-button-group mt-24" aria-label="На странице">
+          <m3e-button href="#schedule" variant="filled" size="medium">Расписание</m3e-button>
+          <m3e-button href="#resources" variant="tonal" size="medium">Ресурсы</m3e-button>
+          <m3e-button href="#news" variant="tonal" size="medium">Новости</m3e-button>
+        </nav>
+      </header>
+
+      <section class="section" id="schedule" aria-labelledby="study-title">
+        <div class="section-head">
+          <div>
+            <h2 id="study-title" class="headline-large">Учебный процесс</h2>
+            <p class="body-medium muted mt-8">Основные документы и сервисы на каждый день.</p>
+          </div>
+        </div>
+        <div class="resource-list">
+          <m3e-card variant="filled" actionable class="resource-link" href="https://politehnik.volgatech.net/studentam/raspisanie/" target="_blank" rel="noopener">
+            <div class="resource-link__layout">
+              <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+              <span class="resource-link__text">Расписание учебных занятий</span>
+              <span class="material-symbols-outlined resource-link__chevron" aria-hidden="true">open_in_new</span>
+            </div>
+          </m3e-card>
+          <m3e-card variant="filled" actionable class="resource-link" href="https://politehnik.volgatech.net/studentam/kalendarno-uchebnyy-grafik" target="_blank" rel="noopener">
+            <div class="resource-link__layout">
+              <span class="material-symbols-outlined" aria-hidden="true">event_note</span>
+              <span class="resource-link__text">Календарно-учебный график</span>
+              <span class="material-symbols-outlined resource-link__chevron" aria-hidden="true">open_in_new</span>
+            </div>
+          </m3e-card>
+          <m3e-card variant="filled" actionable class="resource-link" href="https://politehnik.volgatech.net/studentam/raspisanie/" target="_blank" rel="noopener">
+            <div class="resource-link__layout">
+              <span class="material-symbols-outlined" aria-hidden="true">notifications_active</span>
+              <span class="resource-link__text">Расписание звонков</span>
+              <span class="material-symbols-outlined resource-link__chevron" aria-hidden="true">open_in_new</span>
+            </div>
+          </m3e-card>
+          <m3e-card variant="filled" actionable class="resource-link" href="https://www.volgatech.net/education/specialties/" target="_blank" rel="noopener">
+            <div class="resource-link__layout">
+              <span class="material-symbols-outlined" aria-hidden="true">auto_stories</span>
+              <span class="resource-link__text">Учебно-методическое обеспечение</span>
+              <span class="material-symbols-outlined resource-link__chevron" aria-hidden="true">open_in_new</span>
+            </div>
+          </m3e-card>
+        </div>
+      </section>
+
+      <section class="section" id="resources" aria-labelledby="life-title">
+        <div class="section-head">
+          <div>
+            <h2 id="life-title" class="headline-large">Студенческая жизнь</h2>
+            <p class="body-medium muted mt-8">Правила, самоуправление, спорт и поддержка.</p>
+          </div>
+        </div>
+        <div class="resource-list">
+          <m3e-card variant="filled" actionable class="resource-link" href="https://politehnik.volgatech.net/studentam/pravila-vnutrennego-rasporyadka" target="_blank" rel="noopener">
+            <div class="resource-link__layout">
+              <span class="material-symbols-outlined" aria-hidden="true">gavel</span>
+              <span class="resource-link__text">Правила внутреннего распорядка</span>
+              <span class="material-symbols-outlined resource-link__chevron" aria-hidden="true">open_in_new</span>
+            </div>
+          </m3e-card>
+          <m3e-card variant="filled" actionable class="resource-link" href="https://politehnik.volgatech.net/studentam/studencheskiy-sovet-samoupravleniya" target="_blank" rel="noopener">
+            <div class="resource-link__layout">
+              <span class="material-symbols-outlined" aria-hidden="true">diversity_3</span>
+              <span class="resource-link__text">Студенческий совет самоуправления</span>
+              <span class="material-symbols-outlined resource-link__chevron" aria-hidden="true">open_in_new</span>
+            </div>
+          </m3e-card>
+          <m3e-card variant="filled" actionable class="resource-link" href="https://politehnik.volgatech.net/studentam/sportivnaya-zhizn" target="_blank" rel="noopener">
+            <div class="resource-link__layout">
+              <span class="material-symbols-outlined" aria-hidden="true">sports_volleyball</span>
+              <span class="resource-link__text">Спортивная жизнь</span>
+              <span class="material-symbols-outlined resource-link__chevron" aria-hidden="true">open_in_new</span>
+            </div>
+          </m3e-card>
+          <m3e-card variant="filled" actionable class="resource-link" href="https://politehnik.volgatech.net/studentam/psikhologicheskaya-pomoshch" target="_blank" rel="noopener">
+            <div class="resource-link__layout">
+              <span class="material-symbols-outlined" aria-hidden="true">psychology</span>
+              <span class="resource-link__text">Психологическая помощь</span>
+              <span class="material-symbols-outlined resource-link__chevron" aria-hidden="true">open_in_new</span>
+            </div>
+          </m3e-card>
+        </div>
+      </section>
+
+      <section class="section" id="news" aria-labelledby="news-title">
+        <div class="section-head">
+          <div>
+            <h2 id="news-title" class="headline-large">Новости</h2>
+            <p class="body-medium muted mt-8">События, спорт, безопасность и воспитательная работа.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <m3e-form-field class="toolbar__search" role="search" variant="outlined">
+            <label for="news-search" slot="label">Поиск по новостям</label>
+            <input id="news-search" type="search" placeholder="Например, волейбол" autocomplete="off">
+          </m3e-form-field>
+          <m3e-filter-chip-set id="news-filters" aria-label="Фильтр новостей по теме">
+            <m3e-filter-chip data-filter="all" selected>Все</m3e-filter-chip>
+            <m3e-filter-chip data-filter="events">События</m3e-filter-chip>
+            <m3e-filter-chip data-filter="sport">Спорт</m3e-filter-chip>
+            <m3e-filter-chip data-filter="safety">Безопасность</m3e-filter-chip>
+            <m3e-filter-chip data-filter="education">Воспитание</m3e-filter-chip>
+          </m3e-filter-chip-set>
+        </div>
+
+        <p class="results-status" id="news-status" role="status" aria-live="polite"></p>
+
+        <div class="news-list" id="news-list">
+          <m3e-card variant="filled" class="news-item" data-category="safety">
+            <article class="news-item__layout">
+              <img class="news-thumb" src="assets/img/news-422917.jpg" alt="На страже безопасности" loading="lazy" width="800" height="720">
+              <div class="news-body">
+                <div class="news-meta"><span class="chip chip--static">Безопасность</span><time datetime="2026-07-17">17 июля 2026</time></div>
+                <h3 class="title-medium"><a href="https://politehnik.volgatech.net/novosti/Osnovnye-novosti/422917/" target="_blank" rel="noopener">На страже безопасности</a></h3>
+                <p class="body-medium">17 июля во Дворце культуры им. Ленина состоялось торжественное мероприятие, приуроченное к 99-летию со дня образования органов Государственного пожарного надзора.</p>
+              </div>
+            </article>
+          </m3e-card>
+          <m3e-card variant="filled" class="news-item" data-category="events">
+            <article class="news-item__layout">
+              <img class="news-thumb" src="assets/img/news-421392.jpg" alt="Классные часы «85 лет СПО»" loading="lazy" width="849" height="945">
+              <div class="news-body">
+                <div class="news-meta"><span class="chip chip--static">События</span><time datetime="2025-10-08">8 октября 2025</time></div>
+                <h3 class="title-medium"><a href="https://politehnik.volgatech.net/novosti/Osnovnye-novosti/421392/" target="_blank" rel="noopener">Классные часы «85 лет СПО»</a></h3>
+                <p class="body-medium">2 октября в колледже состоялось значимое событие — празднование 85-летия системы среднего профессионального образования в России.</p>
+              </div>
+            </article>
+          </m3e-card>
+          <m3e-card variant="filled" class="news-item" data-category="sport">
+            <article class="news-item__layout">
+              <img class="news-thumb" src="assets/img/news-421390.jpg" alt="Соревнования по лёгкой атлетике" loading="lazy" width="1200" height="675">
+              <div class="news-body">
+                <div class="news-meta"><span class="chip chip--static">Спорт</span><time datetime="2025-10-08">8 октября 2025</time></div>
+                <h3 class="title-medium"><a href="https://politehnik.volgatech.net/novosti/Osnovnye-novosti/421390/" target="_blank" rel="noopener">Соревнования по лёгкой атлетике</a></h3>
+                <p class="body-medium">25 сентября на Марийском машиностроительном заводе прошли соревнования по лёгкой атлетике, посвящённые Дню машиностроителя и 85-летию СПО.</p>
+              </div>
+            </article>
+          </m3e-card>
+          <m3e-card variant="filled" class="news-item" data-category="safety">
+            <article class="news-item__layout">
+              <img class="news-thumb" src="assets/img/news-421345.jpg" alt="«Предупреждён, значит, вооружён»" loading="lazy" width="1164" height="745">
+              <div class="news-body">
+                <div class="news-meta"><span class="chip chip--static">Безопасность</span><time datetime="2025-10-08">8 октября 2025</time></div>
+                <h3 class="title-medium"><a href="https://politehnik.volgatech.net/novosti/421345/" target="_blank" rel="noopener">«Предупреждён, значит, вооружён»</a></h3>
+                <p class="body-medium">24 сентября сотрудник Управления по контролю за оборотом наркотиков ОМВД России по г. Йошкар-Оле провёл профилактическую беседу со студентами.</p>
+              </div>
+            </article>
+          </m3e-card>
+          <m3e-card variant="filled" class="news-item" data-category="education">
+            <article class="news-item__layout">
+              <img class="news-thumb" src="assets/img/news-421342.jpg" alt="К 155-летию со дня рождения А. И. Куприна" loading="lazy" width="1139" height="1080">
+              <div class="news-body">
+                <div class="news-meta"><span class="chip chip--static">Воспитание</span><time datetime="2025-10-08">8 октября 2025</time></div>
+                <h3 class="title-medium"><a href="https://politehnik.volgatech.net/novosti/421342/" target="_blank" rel="noopener">К 155-летию со дня рождения А. И. Куприна</a></h3>
+                <p class="body-medium">23 сентября в группе СИСА-11 прошёл урок классики «Воспевающий любовь», посвящённый творчеству выдающегося русского писателя.</p>
+              </div>
+            </article>
+          </m3e-card>
+          <m3e-card variant="filled" class="news-item" data-category="education">
+            <article class="news-item__layout">
+              <img class="news-thumb" src="assets/img/news-421332.jpg" alt="Открытое практическое занятие" loading="lazy" width="810" height="1080">
+              <div class="news-body">
+                <div class="news-meta"><span class="chip chip--static">Воспитание</span><time datetime="2025-10-08">8 октября 2025</time></div>
+                <h3 class="title-medium"><a href="https://politehnik.volgatech.net/novosti/Osnovnye-novosti/421332/" target="_blank" rel="noopener">Открытое практическое занятие</a></h3>
+                <p class="body-medium">16 сентября преподавателем Никитиным Д. В. проведено открытое практическое занятие по МДК.03.01.</p>
+              </div>
+            </article>
+          </m3e-card>
+          <m3e-card variant="filled" class="news-item" data-category="education">
+            <article class="news-item__layout">
+              <img class="news-thumb" src="assets/img/news-421395.jpg" alt="С любовью и заботой" loading="lazy" width="795" height="1042">
+              <div class="news-body">
+                <div class="news-meta"><span class="chip chip--static">Воспитание</span><time datetime="2025-10-03">3 октября 2025</time></div>
+                <h3 class="title-medium"><a href="https://politehnik.volgatech.net/novosti/Osnovnye-novosti/421395/" target="_blank" rel="noopener">С любовью и заботой</a></h3>
+                <p class="body-medium">3 октября обучающиеся группы СРМ-11 сами вызвались помочь в плетении маскировочных сетей.</p>
+              </div>
+            </article>
+          </m3e-card>
+          <m3e-card variant="filled" class="news-item" data-category="education">
+            <article class="news-item__layout">
+              <img class="news-thumb" src="assets/img/news-421394.jpg" alt="Волонтёрский отряд «Твори добро»" loading="lazy" width="810" height="1080">
+              <div class="news-body">
+                <div class="news-meta"><span class="chip chip--static">Воспитание</span><time datetime="2025-10-03">3 октября 2025</time></div>
+                <h3 class="title-medium"><a href="https://politehnik.volgatech.net/novosti/Osnovnye-novosti/421394/" target="_blank" rel="noopener">Волонтёрский отряд «Твори добро»</a></h3>
+                <p class="body-medium">Волонтёрство — это добровольная, безвозмездная деятельность ради помощи другим людям и обществу.</p>
+              </div>
+            </article>
+          </m3e-card>
+          <m3e-card variant="filled" class="news-item" data-category="events">
+            <article class="news-item__layout">
+              <img class="news-thumb" src="assets/img/news-421393.jpg" alt="Праздничный концерт" loading="lazy" width="600" height="800">
+              <div class="news-body">
+                <div class="news-meta"><span class="chip chip--static">События</span><time datetime="2025-10-03">3 октября 2025</time></div>
+                <h3 class="title-medium"><a href="https://politehnik.volgatech.net/novosti/Osnovnye-novosti/421393/" target="_blank" rel="noopener">Праздничный концерт</a></h3>
+                <p class="body-medium">Доброй традицией стало в начале октября отмечать замечательные праздники, которые неслучайно соседствуют в календаре.</p>
+              </div>
+            </article>
+          </m3e-card>
+          <m3e-card variant="filled" class="news-item" data-category="sport">
+            <article class="news-item__layout">
+              <img class="news-thumb" src="assets/img/news-421391.jpg" alt="Турнир по волейболу «Осенний мяч»" loading="lazy" width="974" height="570">
+              <div class="news-body">
+                <div class="news-meta"><span class="chip chip--static">Спорт</span><time datetime="2025-10-01">1 октября 2025</time></div>
+                <h3 class="title-medium"><a href="https://politehnik.volgatech.net/novosti/Osnovnye-novosti/421391/" target="_blank" rel="noopener">Турнир по волейболу «Осенний мяч»</a></h3>
+                <p class="body-medium">1 октября на базе Йошкар-Олинского технологического колледжа прошёл Республиканский турнир по волейболу «Осенний мяч».</p>
+              </div>
+            </article>
+          </m3e-card>
+        </div>
+
+        <div class="empty-state" id="news-empty" hidden>
+          <span class="material-symbols-outlined" aria-hidden="true">search_off</span>
+          <p class="title-medium">Ничего не найдено</p>
+          <p class="body-medium mt-8">Измените запрос или выберите другую тему.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Высший колледж «Политехник» — на главную">
+          <img class="brand-logo" src="assets/img/logo.png" alt width="44" height="44" decoding="async">
+          <span class="brand-text">
+            <span class="brand-title">Высший колледж «Политехник»</span>
+            <span class="brand-subtitle">ПГТУ · Йошкар-Ола</span>
+          </span>
+        </a>
+        <p>Структурное подразделение Поволжского государственного технологического университета.</p>
+      </div>
+      <nav class="footer-col" aria-label="Разделы сайта">
+        <h2>Разделы</h2>
+        <ul>
+          <li><a href="about.html">О колледже</a></li>
+          <li><a href="students.html">Студентам</a></li>
+          <li><a href="applicants.html">Абитуриентам</a></li>
+          <li><a href="photo.html">Фотоальбом</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h2>Поступление</h2>
+        <ul>
+          <li><a href="applicants.html">Приёмная комиссия</a></li>
+          <li><a href="applicants.html#specialties">Специальности</a></li>
+          <li><a href="applicants.html#documents">Документы</a></li>
+          <li><a href="students.html#schedule">Расписание</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Контакты</h2>
+        <ul>
+          <li><a href="tel:+78362730033">(8362) 73-00-33</a></li>
+          <li><a href="tel:+78362682913">(8362) 68-29-13</a></li>
+          <li><a href="mailto:vkp@volgatech.net">vkp@volgatech.net</a></li>
+          <li><a href="https://vk.com/vkpolitehnik" target="_blank" rel="noopener">ВКонтакте</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2006–2026 Поволжский государственный технологический университет, ФГБОУ ВО «ПГТУ».</p>
+      <p>При использовании материалов ссылка на сайт обязательна.</p>
+    </div>
+  </footer>
+  </div>
+  <m3e-nav-bar aria-label="Быстрая навигация" mode="compact">
+    <m3e-nav-item href="index.html">
+      <span class="material-symbols-outlined" aria-hidden="true" slot="icon">home</span>
+      <span>Главная</span>
+    </m3e-nav-item>
+    <m3e-nav-item href="students.html" aria-current="page" selected>
+      <span class="material-symbols-outlined" aria-hidden="true" slot="icon">groups</span>
+      <span>Студентам</span>
+    </m3e-nav-item>
+    <m3e-nav-item href="applicants.html">
+      <span class="material-symbols-outlined" aria-hidden="true" slot="icon">school</span>
+      <span>Приём</span>
+    </m3e-nav-item>
+    <m3e-nav-item href="contacts.html">
+      <span class="material-symbols-outlined" aria-hidden="true" slot="icon">call</span>
+      <span>Контакты</span>
+    </m3e-nav-item>
+  </m3e-nav-bar>
+  </m3e-theme>
+
+  <script src="assets/js/site.js" defer></script>
+
+</body></html>
