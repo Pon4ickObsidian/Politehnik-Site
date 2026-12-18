@@ -1150,10 +1150,7 @@
 		}
 
 		_onScroll() {
-			const offset = `translate3d(${-this._pageX}px, ${-this._pageY}px, 0)`;
-
-			this.denEl.style.transform = offset;
-			this.snowmanEl.style.transform = offset;
+			
 			
 			this._markPageActivity();
 			if (this.mouse.active) {
