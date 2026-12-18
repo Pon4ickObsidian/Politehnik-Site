@@ -2907,6 +2907,7 @@
 				snowfallEnabled: true,
 				idleActivitiesEnabled: true,
 				soundEnabled: true,
+				respectTouchDevices: false,
 			}).init();
 		}
 	}
