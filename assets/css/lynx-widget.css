@@ -1,0 +1,29 @@
+.bx-lynx-root{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none;user-select:none;font:600 14px/1.35 system-ui,sans-serif;color:#143455;text-align:left}
+.bx-lynx-root>*,.bx-lynx-snowflake{position:absolute;left:0;top:0;box-sizing:border-box}
+.bx-lynx-root svg{display:block;max-width:none;overflow:visible}
+.bx-lynx-actor,.bx-lynx-den,.bx-lynx-gift,.bx-lynx-tree,.bx-lynx-snowman.is-visible{pointer-events:auto;cursor:pointer}
+.bx-lynx-actor{width:110px;height:84px;z-index:3}
+.bx-lynx-den{top:auto;bottom:6px;left:12px;width:120px;height:88px}
+.bx-lynx-den[data-side=right]{left:auto;right:12px}
+.bx-lynx-snowman{top:auto;bottom:12px;left:144px;width:60px;height:70px;opacity:0;transition:opacity .25s}
+.bx-lynx-snowman[data-side=right]{left:auto;right:144px}
+.bx-lynx-snowman.is-visible{opacity:1}
+.bx-lynx-den-badge,.bx-lynx-bubble,.bx-lynx-wish{background:#fffffff5;border:1px solid #b2d8ec;padding:7px 12px;border-radius:16px;box-shadow:0 3px 14px #18375f20;opacity:0;transition:opacity .2s;z-index:6;max-width:220px}
+.bx-lynx-den-badge{position:absolute;bottom:100%;left:0;white-space:nowrap;font-size:12px;pointer-events:none}
+.bx-lynx-den:hover .bx-lynx-den-badge{opacity:1}
+.bx-lynx-close{position:absolute;right:0;top:0;border:1px solid #bad5e1;border-radius:50%;width:24px;height:24px;padding:0;background:#fff;color:#245175;cursor:pointer;font:18px/22px system-ui}
+.bx-lynx-snow-layer{inset:0}
+.bx-lynx-snowflake,.bx-lynx-particle{border-radius:50%;background:white;box-shadow:0 0 4px #87ceeb99}
+.bx-lynx-snowflake{top:-10px;animation:bx-lynx-fall 10s linear infinite}
+@keyframes bx-lynx-fall{to{transform:translate(var(--snow-drift),calc(100vh + 20px))}}
+.bx-lynx-tree,.bx-lynx-gift{width:62px;height:78px;transition:opacity .35s}
+.bx-lynx-gift{width:44px;height:44px}
+.bx-lynx-tree-carry,.bx-lynx-snowball-carry,.bx-lynx-snowball-fly,.bx-lynx-mouse-mound,.bx-lynx-target-flake{display:none}
+.bx-lynx-tree-carry{width:36px;height:46px;z-index:4}
+.bx-lynx-snowball-carry,.bx-lynx-snowball-fly,.bx-lynx-mouse-mound{background:radial-gradient(circle at 35% 20%,white 30%,#bee6ff);border-radius:50%;box-shadow:0 1px 5px #327da655;width:18px;height:18px;z-index:4}
+.bx-lynx-snowball-fly{width:34px;height:34px}
+.bx-lynx-mouse-mound{width:50px;height:18px;z-index:0}
+.bx-lynx-snow-splat{top:50%;left:50%;transform:translate(-50%,-50%);opacity:0;z-index:5}
+.bx-lynx-snow-splat.is-active{opacity:1}
+.bx-lynx-snow-splat.is-melting{transition:opacity .46s,transform .46s;transform:translate(-50%,-35%)}
+@media(prefers-reduced-motion:reduce){.bx-lynx-snow-layer{display:none}}
