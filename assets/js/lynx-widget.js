@@ -1131,6 +1131,11 @@
 		}
 
 		_onScroll() {
+			const offset = `translate3d(${-window.scrollX}px, ${-window.scrollY}px, 0)`;
+
+			this.denEl.style.transform = offset;
+			this.snowmanEl.style.transform = offset;
+			
 			this._markPageActivity();
 			if (this.mouse.active) {
 				this.mouse.x = this.mouse.clientX + global.scrollX;
@@ -2882,10 +2887,10 @@
 				speed: 3.4,
 				pageIdleTimeoutMs: 60000,
 				denSide: 'left',
-				showBubbles: false,
+				showBubbles: true,
 				snowfallEnabled: true,
 				idleActivitiesEnabled: true,
-				soundEnabled: false,
+				soundEnabled: true,
 			}).init();
 		}
 	}
