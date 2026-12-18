@@ -1,40 +1,427 @@
-.bx-lynx-root{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none;user-select:none;font:600 14px/1.35 system-ui,sans-serif;color:#143455;text-align:left}
-.bx-lynx-root>*,.bx-lynx-snowflake{position:absolute;left:0;top:0;box-sizing:border-box}
-.bx-lynx-root svg{display:block;max-width:none;overflow:visible}
-.bx-lynx-actor,.bx-lynx-den,.bx-lynx-gift,.bx-lynx-tree,.bx-lynx-snowman.is-visible{pointer-events:auto;cursor:pointer}
-.bx-lynx-actor{width:110px;height:84px;z-index:3;border:0;padding:0;background:transparent;overflow:visible;cursor:grab;touch-action:none;-webkit-touch-callout:none}
-.bx-lynx-actor svg{pointer-events:none}
-.bx-lynx-actor.is-held{cursor:grabbing;transform-origin:55px 6px}
-.lynx-lift,.is-held .lynx-flip-group{display:none}
-.is-held .lynx-lift{display:inline}
-.bx-lynx-bubble{width:max-content;max-width:min(220px,calc(100vw - 20px));text-align:center}
-@media(prefers-reduced-motion:no-preference){
-  .is-held .lynx-lift{transform-origin:92px 12px;animation:lynx-sway 1.25s ease-in-out infinite alternate}
-  .is-held .lynx-paw{transform-origin:-22px 54px;animation:lynx-paw .87s ease-in-out infinite alternate}
+/* BitrixLynx Winter Widget — стили */
+
+.bx-lynx-root {
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: 99990;
+	contain: layout;
+	overflow: hidden;
 }
-@keyframes lynx-sway{from{rotate:-7deg}to{rotate:7deg}}
-@keyframes lynx-paw{from{rotate:-7deg}to{rotate:9deg}}
-.bx-lynx-den{top:auto;bottom:6px;left:12px;width:120px;height:88px}
-.bx-lynx-den[data-side=right]{left:auto;right:12px}
-.bx-lynx-snowman{top:auto;bottom:12px;left:144px;width:60px;height:70px;opacity:0;transition:opacity .25s}
-.bx-lynx-snowman[data-side=right]{left:auto;right:144px}
-.bx-lynx-snowman.is-visible{opacity:1}
-.bx-lynx-den-badge,.bx-lynx-bubble,.bx-lynx-wish{background:#fffffff5;border:1px solid #b2d8ec;padding:7px 12px;border-radius:16px;box-shadow:0 3px 14px #18375f20;opacity:0;transition:opacity .2s;z-index:6;max-width:220px}
-.bx-lynx-den-badge{position:absolute;bottom:100%;left:0;white-space:nowrap;font-size:12px;pointer-events:none}
-.bx-lynx-den:hover .bx-lynx-den-badge{opacity:1}
-.bx-lynx-close{position:absolute;right:0;top:0;border:1px solid #bad5e1;border-radius:50%;width:24px;height:24px;padding:0;background:#fff;color:#245175;cursor:pointer;font:18px/22px system-ui}
-.bx-lynx-snow-layer{inset:0}
-.bx-lynx-snowflake,.bx-lynx-particle{border-radius:50%;background:white;box-shadow:0 0 4px #87ceeb99}
-.bx-lynx-snowflake{top:-10px;animation:bx-lynx-fall 10s linear infinite}
-@keyframes bx-lynx-fall{to{transform:translate(var(--snow-drift),calc(100vh + 20px))}}
-.bx-lynx-tree,.bx-lynx-gift{width:62px;height:78px;transition:opacity .35s}
-.bx-lynx-gift{width:44px;height:44px}
-.bx-lynx-tree-carry,.bx-lynx-snowball-carry,.bx-lynx-snowball-fly,.bx-lynx-mouse-mound,.bx-lynx-target-flake{display:none}
-.bx-lynx-tree-carry{width:36px;height:46px;z-index:4}
-.bx-lynx-snowball-carry,.bx-lynx-snowball-fly,.bx-lynx-mouse-mound{background:radial-gradient(circle at 35% 20%,white 30%,#bee6ff);border-radius:50%;box-shadow:0 1px 5px #327da655;width:18px;height:18px;z-index:4}
-.bx-lynx-snowball-fly{width:34px;height:34px}
-.bx-lynx-mouse-mound{width:50px;height:18px;z-index:0}
-.bx-lynx-snow-splat{top:50%;left:50%;transform:translate(-50%,-50%);opacity:0;z-index:5}
-.bx-lynx-snow-splat.is-active{opacity:1}
-.bx-lynx-snow-splat.is-melting{transition:opacity .46s,transform .46s;transform:translate(-50%,-35%)}
-@media(prefers-reduced-motion:reduce){.bx-lynx-snow-layer{display:none}}
+
+.bx-lynx-snow-layer {
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: 99988;
+	overflow: hidden;
+}
+
+.bx-lynx-snowflake {
+	position: absolute;
+	top: -12px;
+	border-radius: 9999px;
+	background: radial-gradient(
+		circle,
+		rgba(255, 255, 255, 0.98) 0%,
+		rgba(186, 230, 253, 0.8) 70%,
+		rgba(186, 230, 253, 0) 100%
+	);
+	box-shadow: 0 0 6px rgba(125, 211, 252, 0.55);
+	pointer-events: none;
+	will-change: transform;
+	animation: bx-lynx-snow-fall linear infinite;
+}
+
+@keyframes bx-lynx-snow-fall {
+	0% {
+		transform: translate3d(0, -10px, 0);
+		opacity: 0;
+	}
+	10% {
+		opacity: 0.9;
+	}
+	90% {
+		opacity: 0.85;
+	}
+	100% {
+		transform: translate3d(var(--snow-drift, 32px), 105vh, 0);
+		opacity: 0;
+	}
+}
+
+.bx-lynx-actor {
+	z-index: 99990;
+	background: transparent;
+	border: 0;
+	padding: 0;
+	overflow: visible;
+	touch-action: none;
+	user-select: none;
+	-webkit-touch-callout: none;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 110px;
+	height: 84px;
+	pointer-events: auto;
+	cursor:
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cellipse cx='14' cy='18' rx='6.5' ry='5.2' fill='%23f8fafc' stroke='%230c4a6e' stroke-width='1.8'/%3E%3Ccircle cx='6.8' cy='11.2' r='2.6' fill='%23f8fafc' stroke='%230c4a6e' stroke-width='1.6'/%3E%3Ccircle cx='11.6' cy='7.4' r='2.7' fill='%23f8fafc' stroke='%230c4a6e' stroke-width='1.6'/%3E%3Ccircle cx='16.8' cy='7.4' r='2.7' fill='%23f8fafc' stroke='%230c4a6e' stroke-width='1.6'/%3E%3Ccircle cx='21.4' cy='11.2' r='2.6' fill='%23f8fafc' stroke='%230c4a6e' stroke-width='1.6'/%3E%3C/svg%3E")
+			14 14,
+		pointer;
+	will-change: transform;
+	filter: drop-shadow(0 6px 10px rgba(14, 116, 144, 0.24));
+	transition: opacity 0.25s ease;
+}
+
+.bx-lynx-actor svg {
+	display: block;
+	overflow: visible;
+	pointer-events: none;
+}
+
+.bx-lynx-actor.is-held {
+	z-index: 99996;
+	transform-origin: 55px 7px;
+}
+
+.lynx-lift, .is-held .lynx-flip-group { display: none; }
+.is-held .lynx-lift { display: inline; }
+.is-held .lynx-paw {
+	transform-origin: -22px 54px;
+	rotate: var(--paw-angle, 0deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bx-lynx-snow-layer { display: none; }
+}
+
+.bx-lynx-den {
+	position: fixed;
+	bottom: 10px;
+	width: 120px;
+	height: 88px;
+	pointer-events: auto;
+	cursor: pointer;
+	z-index: 99995;
+	transition: transform 0.2s ease;
+	user-select: none;
+	filter: drop-shadow(0 6px 12px rgba(14, 116, 144, 0.2));
+}
+
+.bx-lynx-den:hover {
+	transform: scale(1.05);
+}
+
+.bx-lynx-den[data-side='right'] {
+	right: 18px;
+	left: auto;
+}
+
+.bx-lynx-den[data-side='left'] {
+	left: 18px;
+	right: auto;
+}
+
+.bx-lynx-close {
+	position: absolute;
+	top: -6px;
+	left: -6px;
+	width: 22px;
+	height: 22px;
+	border-radius: 9999px;
+	border: 1px solid rgba(186, 230, 253, 0.75);
+	background: rgba(12, 74, 110, 0.88);
+	color: #f0f9ff;
+	font: 700 14px/1 sans-serif;
+	padding: 0;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 2px 6px rgba(12, 74, 110, 0.3);
+	opacity: 0.78;
+	transition:
+		opacity 0.2s ease,
+		transform 0.2s ease,
+		background 0.2s ease;
+	z-index: 99996;
+}
+
+.bx-lynx-den[data-side='left'] .bx-lynx-close {
+	right: -6px;
+	left: auto;
+}
+
+.bx-lynx-close:hover {
+	opacity: 1;
+	background: #0284c7;
+	transform: scale(1.12);
+}
+
+.bx-lynx-snowman {
+	position: fixed;
+	bottom: 12px;
+	width: 60px;
+	height: 70px;
+	pointer-events: none;
+	cursor: pointer;
+	z-index: 99994;
+	transition:
+		transform 0.25s ease,
+		opacity 0.3s ease;
+	user-select: none;
+	filter: drop-shadow(0 5px 10px rgba(14, 116, 144, 0.22));
+	opacity: 0;
+}
+
+.bx-lynx-snowman.is-visible {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+.bx-lynx-snowman:hover {
+	transform: scale(1.06);
+}
+
+.bx-lynx-snowman[data-side='right'] {
+	right: 146px;
+	left: auto;
+}
+
+.bx-lynx-snowman[data-side='left'] {
+	left: 146px;
+	right: auto;
+}
+
+.bx-lynx-snowball-carry {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 18px;
+	height: 18px;
+	border-radius: 9999px;
+	background: radial-gradient(
+		circle at 35% 35%,
+		#fff 0%,
+		#e0f2fe 65%,
+		#bae6fd 100%
+	);
+	border: 1.5px solid #7dd3fc;
+	box-shadow: 0 3px 6px rgba(14, 116, 144, 0.25);
+	pointer-events: none;
+	z-index: 99993;
+	display: none;
+	will-change: transform;
+}
+
+.bx-lynx-target-flake {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 24px;
+	height: 24px;
+	pointer-events: none;
+	z-index: 99992;
+	display: none;
+	will-change: transform;
+	filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.8));
+}
+
+.bx-lynx-mouse-mound {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 50px;
+	height: 22px;
+	border-radius: 9999px 9999px 10px 10px;
+	background: radial-gradient(
+		circle at 50% 35%,
+		#fff 0%,
+		#e0f2fe 70%,
+		#bae6fd 100%
+	);
+	border: 1.5px solid #7dd3fc;
+	box-shadow: 0 3px 8px rgba(14, 116, 144, 0.2);
+	pointer-events: none;
+	z-index: 99991;
+	display: none;
+	will-change: transform;
+}
+
+.bx-lynx-den-badge {
+	position: absolute;
+	top: -10px;
+	right: -4px;
+	background: #0c4a6e;
+	color: #f0f9ff;
+	font: 600 11px/1 sans-serif;
+	padding: 4px 8px;
+	border-radius: 9999px;
+	border: 1px solid rgba(186, 230, 253, 0.45);
+	opacity: 0;
+	transition: opacity 0.2s ease;
+	white-space: nowrap;
+	pointer-events: none;
+}
+
+.bx-lynx-den[data-side='left'] .bx-lynx-den-badge {
+	left: -4px;
+	right: auto;
+}
+
+.bx-lynx-den:hover .bx-lynx-den-badge {
+	opacity: 1;
+}
+
+.bx-lynx-particle {
+	position: fixed;
+	pointer-events: none;
+	z-index: 99997;
+	border-radius: 9999px;
+	box-shadow: 0 0 5px rgba(186, 230, 253, 0.7);
+}
+
+.bx-lynx-bubble {
+	position: fixed;
+	top: 0;
+	left: 0;
+	pointer-events: none;
+	z-index: 99996;
+	background: rgba(12, 74, 110, 0.92);
+	color: #f0f9ff;
+	border: 1px solid rgba(186, 230, 253, 0.45);
+	font: 500 13px/1.35 Roboto, sans-serif;
+	padding: 6px 12px;
+	border-radius: 16px;
+	box-sizing: border-box;
+	width: max-content;
+	max-width: min(224px, calc(100vw - 20px));
+	text-align: center;
+	text-wrap: balance;
+	opacity: 0;
+	transition: opacity 0.2s ease;
+}
+
+.bx-lynx-tree {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 62px;
+	height: 78px;
+	pointer-events: auto;
+	cursor: pointer;
+	z-index: 99992;
+	will-change: transform, opacity;
+	filter: drop-shadow(0 6px 10px rgba(14, 116, 144, 0.22));
+	transition: opacity 0.55s ease;
+	user-select: none;
+}
+
+.bx-lynx-tree:hover {
+	filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.65));
+}
+
+.bx-lynx-gift {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 44px;
+	height: 44px;
+	pointer-events: auto;
+	cursor: pointer;
+	z-index: 99993;
+	will-change: transform, opacity;
+	filter: drop-shadow(0 5px 9px rgba(14, 116, 144, 0.28));
+	transition: opacity 0.45s ease;
+	user-select: none;
+}
+
+.bx-lynx-gift:hover {
+	filter: drop-shadow(0 0 12px rgba(244, 114, 182, 0.75));
+}
+
+.bx-lynx-wish {
+	position: fixed;
+	top: 0;
+	left: 0;
+	max-width: 240px;
+	pointer-events: none;
+	z-index: 99997;
+	background: linear-gradient(135deg, #0c4a6e, #0369a1);
+	color: #f0f9ff;
+	border: 1.5px solid #7dd3fc;
+	box-shadow: 0 10px 24px rgba(12, 74, 110, 0.36);
+	font: 500 13px/1.35 sans-serif;
+	padding: 9px 14px;
+	border-radius: 14px;
+	text-align: center;
+	opacity: 0;
+	transition:
+		opacity 0.3s ease,
+		transform 0.3s ease;
+}
+
+.bx-lynx-tree-carry {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 36px;
+	height: 46px;
+	pointer-events: none;
+	z-index: 99993;
+	display: none;
+	will-change: transform;
+	filter: drop-shadow(0 4px 6px rgba(14, 116, 144, 0.25));
+}
+
+.bx-lynx-snowball-fly {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 34px;
+	height: 34px;
+	border-radius: 9999px;
+	background: radial-gradient(
+		circle at 35% 35%,
+		#ffffff 0%,
+		#e0f2fe 60%,
+		#bae6fd 100%
+	);
+	border: 2px solid #7dd3fc;
+	box-shadow: 0 8px 24px rgba(14, 116, 144, 0.35);
+	pointer-events: none;
+	z-index: 99998;
+	display: none;
+	will-change: transform, opacity;
+}
+
+.bx-lynx-snow-splat {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	width: 220px;
+	height: 220px;
+	margin: -110px 0 0 -110px;
+	pointer-events: none;
+	z-index: 99999;
+	opacity: 0;
+	transform: translate3d(0, 0, 0) scale(0.65);
+	filter: drop-shadow(0 10px 22px rgba(14, 116, 144, 0.32));
+	transition:
+		opacity 0.16s ease,
+		transform 0.2s cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+
+.bx-lynx-snow-splat.is-active {
+	opacity: 1;
+	transform: translate3d(0, 0, 0) scale(1);
+}
+
+.bx-lynx-snow-splat.is-melting {
+	opacity: 0;
+	transform: translate3d(0, 48px, 0) scale(0.92);
+	transition:
+		opacity 0.45s ease-in,
+		transform 0.45s ease-in;
+}
