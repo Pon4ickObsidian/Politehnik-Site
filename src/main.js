@@ -8,6 +8,7 @@ import '@m3e/web/icon-button';
 import '@m3e/web/chips';
 import '@m3e/web/nav-bar';
 import '@m3e/web/form-field';
+import './lynx-widget.js';
 
 (function () {
   "use strict";

@@ -1,4 +1,4 @@
-/* BitrixLynx Winter Widget — готовый файл для 1С-Битрикс и Битрикс24.Сайты */
+/* Зимняя рысь колледжа */
 
 (function (global) {
 	'use strict';
@@ -245,7 +245,7 @@
 			'<path d="M1,51 C2,44 9,42 18,43 C24,44 27,49 25,55 C23,59 6,59 1,57 C-1,56 -1,53 1,51 Z" fill="#f8f1e5" stroke="#2d201a" stroke-width="1.9" stroke-linejoin="round" />' +
 			'<path d="M10,46 C11,50 11,54 11,58 M17,46 C18,50 18,54 18,58" stroke="#2d201a" stroke-width="1.45" stroke-linecap="round" />' +
 			'</g>' +
-			'<g class="lynx-head" transform="translate(130,45)">' +
+			'<g class="lynx-head" transform="translate(130,45)"><g id="lynx-face">' +
 			'<g class="lynx-pompom">' +
 			'<path d="M-14,-29 C-16,-35 -12,-40 -6,-39 C-2,-42 4,-41 7,-37 C12,-36 14,-30 11,-25 C12,-20 7,-17 2,-19 C-4,-17 -11,-19 -13,-24 C-16,-25 -16,-28 -14,-29 Z" fill="#68b5ff" stroke="#2d201a" stroke-width="1.7" stroke-linejoin="round" />' +
 			'<path d="M-9,-33 Q-4,-37 2,-33 M-8,-27 Q-3,-30 3,-27" fill="none" stroke="#3b82f6" stroke-width="1.15" stroke-linecap="round" opacity="0.7" />' +
@@ -308,9 +308,35 @@
 			'<circle cx="17.8" cy="8.2" r="0.65" fill="#2d201a" /><circle cx="20.0" cy="8.6" r="0.65" fill="#2d201a" /><circle cx="22.2" cy="8.8" r="0.65" fill="#2d201a" />' +
 			'<circle cx="18.6" cy="9.9" r="0.65" fill="#2d201a" /><circle cx="20.8" cy="10.2" r="0.65" fill="#2d201a" />' +
 			'<path d="M17,9.0 L7,8.4 M17,10.4 L6,12.2 M28.5,8.0 L37,7.5 M28.5,9.4 L37.5,11.2" stroke="#2d201a" stroke-width="0.95" stroke-linecap="round" opacity="0.82" />' +
-			'</g>' +
-			'</g>' +
-			'</svg>'
+			'</g></g></g>' +
+			`<g class="lynx-lift" transform="translate(92 12)">
+			  <g stroke="#2d201a" stroke-width="2" stroke-linejoin="round" fill="url(#lynx-coat)">
+			    <path d="M-15 119 Q-49 140 -32 154 Q-19 159 -7 135Z"/>
+			    <path d="M-33 142 Q-42 156 -28 155 L-20 151Z" fill="#241916"/>
+			    <path d="M0 0 Q-31 34 -35 104 Q-39 141 0 145 Q39 141 35 104 Q31 34 0 0Z"/>
+			    <ellipse cy="110" rx="23" ry="31" fill="url(#lynx-ruff)" stroke="none"/>
+			    <g id="lynx-haunch">
+			      <path d="M-19 106 Q-43 111 -32 139 L-26 158 Q-18 167 -10 155 L-12 139 Q-4 116 -19 106Z"/>
+			      <ellipse cx="-18" cy="156" rx="12" ry="10" fill="#fbf5eb"/>
+			      <path d="M-22 165v-6m7 6v-6"/>
+			      <circle cx="-26" cy="121" r="2"/><circle cx="-20" cy="132" r="2"/>
+			    </g>
+			    <use href="#lynx-haunch" transform="scale(-1 1)"/>
+			    <path d="M0 0 Q-36 37 -31 99 Q0 113 31 99 Q36 37 0 0Z" fill="url(#lynx-spine)"/>
+			    <path d="M0 62v41m-10-13 20-15m-20 0 20 15" stroke="white"/>
+			    <g id="lynx-paw" class="lynx-paw">
+			      <path d="M-34 74 L-30 110 Q-17 120 -13 104 L-12 76Z"/>
+			      <path d="M-14 52 Q-40 42 -36 84 L-12 86 Q-6 68 -14 52Z" fill="url(#lynx-spine)"/>
+			      <path d="M-36 77 L-11 79" stroke="#235390"/>
+			      <ellipse cx="-21" cy="109" rx="12" ry="11" fill="#fbf5eb"/>
+			      <path d="M-25 119v-6m8 6v-6"/>
+			      <circle cx="-25" cy="91" r="1.7"/><circle cx="-19" cy="96" r="1.7"/>
+			    </g>
+			    <use href="#lynx-paw" transform="scale(-1 1) translate(0 -5)"/>
+			    <path d="M-27 44 Q0 60 27 44 L25 60 Q0 73 -25 60Z" fill="url(#lynx-scarf-grad)"/>
+			  </g>
+			  <use href="#lynx-face" transform="translate(-5 34) rotate(12) scale(1.3)"/>
+			</g></svg>`
 		);
 	}
 
@@ -604,9 +630,12 @@
 			) {
 				return this;
 			}
-			this.pageScroller = document.getElementById('page-scroll') || window;
+			this.pageScroller = document.getElementById('page-scroll');
+			this.motion = matchMedia('(prefers-reduced-motion: reduce)');
 			this._mountDom();
-			this._syncDenPosition();
+			this._onResize();
+			this.observer = new ResizeObserver(this._boundResize);
+			this.observer.observe(this.pageScroller);
 			this._syncSnowfall();
 			this._bindEvents();
 
@@ -614,15 +643,8 @@
 				this._setState('HIDDEN_IN_DEN');
 				this.actorEl.style.opacity = '0';
 			} else {
-				this._setState('PEEKING');
-				this.actorEl.style.opacity = '0';
+				this._welcome();
 			}
-
-			this.bxCheckInterval = global.setInterval(
-				() => this._checkBitrixEditMode(),
-				800,
-			);
-			this._checkBitrixEditMode();
 
 			this.lastFrameTime = performance.now();
 			this._loop(this.lastFrameTime);
@@ -632,12 +654,13 @@
 		_mountDom() {
 			this.rootEl = document.createElement('div');
 			this.rootEl.className = 'bx-lynx-root';
-			this.rootEl.setAttribute('aria-hidden', 'true');
 
 			this.snowLayerEl = document.createElement('div');
 			this.snowLayerEl.className = 'bx-lynx-snow-layer';
 
-			this.actorEl = document.createElement('div');
+			this.actorEl = document.createElement('button');
+			this.actorEl.type = 'button';
+			this.actorEl.setAttribute('aria-label', 'Погладить рысь. Перемещайте стрелками или перетащите.');
 			this.actorEl.className = 'bx-lynx-actor';
 			this.actorEl.innerHTML = buildLynxSvg();
 
@@ -752,10 +775,8 @@
 		}
 
 		_bindEvents() {
-			this.pageScroller.addEventListener('scroll', this._boundScroll, { 
-				passive: true 
-			});
-			global.addEventListener('scroll', this._boundScroll, { passive: true });
+			this.pageScroller.addEventListener('scroll', this._boundScroll, { passive: true });
+			global.addEventListener('mousemove', this._boundMouseMove, { passive: true });
 			global.addEventListener('resize', this._boundResize, { passive: true });
 			global.addEventListener('mousedown', this._boundPageActivity, {
 				passive: true,
@@ -771,6 +792,71 @@
 				this.closeEl.addEventListener('click', this._boundCloseClick);
 			this.snowmanEl.addEventListener('click', this._boundSnowmanClick);
 			this.actorEl.addEventListener('click', this._boundActorClick);
+			this.actorEl.addEventListener('pointerdown', e => {
+				if (!e.isPrimary || e.button !== 0 || this.grip) return;
+				this.actorEl.setPointerCapture(e.pointerId);
+				this.wasDragged = false;
+				this.grip = { id: e.pointerId, x: e.clientX, y: e.clientY };
+				this.holdTimer = setTimeout(() => this._lift(), 180);
+			});
+			this.actorEl.addEventListener('pointermove', e => {
+				const grip = this.grip;
+				if (!grip || grip.id !== e.pointerId) return;
+				if (!this.wasDragged && Math.hypot(e.clientX - grip.x, e.clientY - grip.y) < 5) return;
+				grip.x = e.clientX;
+				grip.y = e.clientY;
+				if (!this.wasDragged) this._lift();
+			});
+			for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+				this.actorEl.addEventListener(name, e => {
+					if (this.grip?.id === e.pointerId) this._release(e.type === 'pointerup' ? e : null);
+				});
+			}
+			this.actorEl.addEventListener('contextmenu', e => e.preventDefault());
+			this.actorEl.addEventListener('keydown', e => {
+				const step = { ArrowLeft: [-32,0], ArrowRight: [32,0], ArrowUp: [0,-32], ArrowDown: [0,32] }[e.key];
+				if (!step || this.grip) return;
+				e.preventDefault();
+				this._restAt(this.pos.x - this._pageX + step[0], this.pos.y - this._pageY + step[1]);
+			});
+		}
+
+		_restAt(x, y) {
+			this._clearActivityProps();
+			this.pos.x = this._pageX + Math.max(55, Math.min(innerWidth - 55, x));
+			this.pos.y = this._pageY + Math.max(this.top + 46, Math.min(this.bottom - 42, y));
+			this.actorEl.style.opacity = '1';
+			this._setState('RESTING');
+			this.lastPageActivityAt = Date.now();
+			this.restUntil = Date.now() + 5000;
+		}
+
+		_welcome() {
+			this._restAt(innerWidth - 70, this.bottom - 60);
+			try {
+				if (sessionStorage.getItem('lynx-welcome')) return;
+				sessionStorage.setItem('lynx-welcome', '1');
+			} catch {}
+			this._say('Привет! Я Рыся. Зажми меня и перенеси, куда захочешь.', 4400, true);
+		}
+
+		_lift() {
+			clearTimeout(this.holdTimer);
+			this.wasDragged = true;
+			this._restAt(this.grip.x, this.grip.y + 46);
+			this.actorEl.classList.add('is-held');
+			this._reply('lift', ['Ой! А лапы куда девать?', 'Так вот как летают птицы…', 'Везите меня в столовую, пожалуйста!']);
+		}
+
+		_release(event) {
+			clearTimeout(this.holdTimer);
+			const grip = this.grip;
+			this.grip = null;
+			if (!this.wasDragged) return;
+			this.actorEl.classList.remove('is-held');
+			this._restAt(event?.clientX ?? grip.x, (event?.clientY ?? grip.y) + 60);
+			if (event) this._reply('land', ['Все четыре лапы на месте!', 'Мур-р. Отсюда лучше видно.', 'А можно ещё кружок?']);
+			else this.bubbleEl.style.opacity = '0';
 		}
 		get _pageX() {
 		    return this.pageScroller === window
@@ -851,26 +937,6 @@
 			}
 		}
 
-		_checkBitrixEditMode() {
-			const panel = document.getElementById('bx-panel');
-			const isEdit = !!(
-				panel && panel.classList.contains('bx-panel-edit-mode')
-			);
-			if (isEdit !== this.bitrixEditPaused) {
-				this.bitrixEditPaused = isEdit;
-				this._syncSnowfall();
-				if (isEdit) {
-					this._clearActivityProps();
-					this._clearAllTrees();
-					this._clearAllGifts();
-					this._setState('BITRIX_PAUSED');
-					this.actorEl.style.opacity = '0';
-				} else if (!this.disabled) {
-					this._setState('PEEKING');
-				}
-			}
-		}
-
 		_setState(next) {
 			if (this.state === next) return;
 			const prev = this.state;
@@ -886,6 +952,7 @@
 					next === 'HIDDEN_IN_DEN' ||
 					next === 'BITRIX_PAUSED';
 				this.actorEl.style.pointerEvents = hidden ? 'none' : 'auto';
+				this.actorEl.disabled = hidden;
 			}
 			if (this.svgParts && this.svgParts.denPeek) {
 				if (next === 'PEEKING') {
@@ -909,8 +976,18 @@
 			}
 		}
 
-		_say(text, durationMs) {
+		_reply(kind, lines) {
+			this.turns ??= {};
+			const turn = this.turns[kind] ?? 0;
+			this.turns[kind] = turn + 1;
+			this._say(lines[turn % lines.length], 3200, true);
+		}
+
+		_say(text, durationMs, direct = false) {
 			if (!this.opts.showBubbles || !this.bubbleEl) return;
+			if (!direct && (Date.now() < this.nextRemark || text === this.bubbleEl.textContent)) return;
+			this.nextRemark = Date.now() + 12000;
+			durationMs = Math.max(durationMs || 0, 2300, text.length * 75);
 			this.bubbleEl.textContent = text;
 			this.bubbleEl.style.opacity = '1';
 			if (this.bubbleTimeout) global.clearTimeout(this.bubbleTimeout);
@@ -1150,8 +1227,11 @@
 		}
 
 		_onScroll() {
-			
-			
+			const delta = this._pageY - this.lastScrollY;
+			this.lastScrollY = this._pageY;
+			if (!this.grip && (this.state === 'RESTING' || this.state === 'CAUGHT' || this.motion.matches)) {
+				this.pos.y += delta;
+			}
 			this._markPageActivity();
 			if (this.mouse.active) {
 				this.mouse.x = this.mouse.clientX + this._pageX;
@@ -1170,15 +1250,7 @@
 
 		_onActorClick(e) {
 			e.stopPropagation();
-			if (
-				this.disabled ||
-				this.bitrixEditPaused ||
-				this.state === 'HIDDEN_IN_DEN' ||
-				this.state === 'PEEKING' ||
-				this.state === 'THROW_SNOWBALL'
-			) {
-				return;
-			}
+			if (this.grip || (this.wasDragged && e.detail)) return;
 			this._clearActivityProps();
 			this.catchCount += 1;
 			if (typeof this.opts.onCatchCountChange === 'function') {
@@ -1187,18 +1259,28 @@
 			this.audio.play('steal');
 			this._spawnParticle(this.pos.x, this.pos.y - 8, '#fda4af', 10);
 			this._spawnParticle(this.pos.x, this.pos.y - 8, '#ffffff', 8);
-			this.caughtTimer = 1.65;
+			this.caughtTimer = 3.5;
 			this._setState('CAUGHT');
-			const phrases = [
-				'Поймал! Мурр~',
-				'Сдаюсь! Гладь за ушком!',
-				'Ой, поймали пушистую!',
-			];
-			this._say(phrases[Math.floor(Math.random() * phrases.length)], 1800);
+			const hint = {
+				'applicants.html': 'В поиске можно ввести код специальности. Я проверяла лапой.',
+				'photo.html': 'Открой фото и листай стрелками. Я высматриваю знакомые ушки.',
+				'contacts.html': 'Письмо откроется в почте. Не забудь нажать там «Отправить».',
+				'students.html': 'Если спросят, я на паре. Просто сижу под последней партой.',
+				'about.html': 'Люблю экскурсии по колледжу. Особенно если маршрут через столовую.',
+			}[location.pathname.split('/').pop()] || 'Выбираешь специальность? Загляни в раздел «Абитуриентам».';
+			this._reply('pet', ['Мур-р… Чуть левее, за ушком. Вот так!', hint, 'Слышишь моторчик? Это я.', 'Ещё минутку. На пару успеем!']);
 		}
 
 		_onResize() {
+			this.lastScrollY = this._pageY;
+			const rect = this.pageScroller.getBoundingClientRect();
+			this.top = rect.top;
+			this.bottom = rect.bottom;
+			this.rootEl.style.bottom = 'auto';
+			this.rootEl.style.height = `${rect.bottom}px`;
+			this.rootEl.style.clipPath = `inset(${rect.top}px 0 0)`;
 			this._syncDenPosition();
+			if (this.state === 'RESTING') this._restAt(this.pos.x - this._pageX, this.pos.y - this._pageY);
 		}
 
 		_onDenClick() {
@@ -1570,6 +1652,8 @@
 			this.disabled = !this.disabled;
 			safeStorageSet(STORAGE_KEY, this.disabled ? '1' : '0');
 			if (this.disabled) {
+				if (this.grip) this._release(null);
+				this.bubbleEl.style.opacity = '0';
 				this._clearActivityProps();
 				this._clearAllTrees();
 				this._clearAllGifts();
@@ -1578,8 +1662,7 @@
 				this.audio.play('den');
 			} else if (!this.bitrixEditPaused) {
 				this._syncDenPosition();
-				this._setState('PEEKING');
-				this._say('Я тут! Брр, свежо!', 1500);
+				this._welcome();
 			}
 			return !this.disabled;
 		}
@@ -1601,14 +1684,23 @@
 			const dt = Math.min(0.05, (now - this.lastFrameTime) / 1000);
 			this.lastFrameTime = now;
 
-			this._update(dt, now);
-			this._render(now);
+			if (this.grip && this.wasDragged) {
+				this.pos.x = this._pageX + Math.max(55, Math.min(innerWidth - 55, this.grip.x));
+				this.pos.y = this._pageY + Math.max(this.top + 66, Math.min(this.bottom - 64, this.grip.y + 46));
+			} else if (!this.grip && !this.motion.matches && !this.actorEl.matches(':focus-visible')) {
+				this._update(dt, now);
+			}
+			this._render(this.motion.matches ? 0 : now);
 
 			this.rafId = global.requestAnimationFrame(t => this._loop(t));
 		}
 
 		_update(dt, now) {
 			if (this.disabled || this.bitrixEditPaused) return;
+			if (this.state === 'RESTING') {
+				if (Date.now() > this.restUntil) this._startIdleActivity('WANDER');
+				return;
+			}
 
 			const nowMs = Date.now();
 			const den = this._getDenCenter();
@@ -1919,8 +2011,8 @@
 				this.state !== 'FLEEING' &&
 				this.state !== 'THROW_SNOWBALL' &&
 				cursorMovingNow &&
-				distToCursor < 115 &&
-				nowMs - this.lastFleeAt > 650;
+				distToCursor < 115 && distToCursor > 80 && this.mouse.speed > 45 &&
+				nowMs - this.lastFleeAt > 12000;
 
 			if (playerChasing) {
 				this._clearActivityProps();
@@ -1964,7 +2056,7 @@
 
 			if (this.state === 'CAUGHT') {
 				this.caughtTimer -= dt;
-				this.idleHopY = Math.abs(Math.sin(this.caughtTimer * 10)) * -10;
+				this.idleHopY = -Math.max(0, this.caughtTimer - 3) * 16 * Math.abs(Math.sin(this.caughtTimer * 10));
 				if (Math.random() < 0.14) {
 					this._spawnParticle(
 						this.pos.x + (Math.random() - 0.5) * 34,
@@ -2846,14 +2938,10 @@
 					screenAnchorY > -70 && screenAnchorY < global.innerHeight + 70;
 				this.bubbleEl.style.visibility = onScreen ? 'visible' : 'hidden';
 				if (onScreen) {
-					const bx = Math.max(
-						12,
-						Math.min(global.innerWidth - 230, screenAnchorX - 75),
-					);
-					const by = Math.max(
-						12,
-						Math.min(global.innerHeight - 44, screenAnchorY - 54),
-					);
+					const {offsetWidth: w, offsetHeight: h} = this.bubbleEl;
+					const bx = Math.max(10, Math.min(innerWidth - w - 10, screenAnchorX - w / 2));
+					const above = screenAnchorY - (this.grip ? 76 : 58) - h;
+					const by = above >= this.top ? above : Math.min(this.bottom - h, screenAnchorY + 68);
 					this.bubbleEl.style.transform =
 						'translate3d(' +
 						Math.round(bx) +
@@ -2865,8 +2953,9 @@
 		}
 
 		destroy() {
+			clearTimeout(this.holdTimer);
+			this.observer?.disconnect();
 			if (this.rafId) global.cancelAnimationFrame(this.rafId);
-			if (this.bxCheckInterval) global.clearInterval(this.bxCheckInterval);
 			if (this.bubbleTimeout) global.clearTimeout(this.bubbleTimeout);
 			if (this.wishTimeout) global.clearTimeout(this.wishTimeout);
 			if (this.splatTimeout) global.clearTimeout(this.splatTimeout);
@@ -2906,7 +2995,7 @@
 				showBubbles: true,
 				snowfallEnabled: true,
 				idleActivitiesEnabled: true,
-				soundEnabled: true,
+				soundEnabled: false,
 				respectTouchDevices: false,
 			}).init();
 		}

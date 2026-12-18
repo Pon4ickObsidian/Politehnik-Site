@@ -2,7 +2,18 @@
 .bx-lynx-root>*,.bx-lynx-snowflake{position:absolute;left:0;top:0;box-sizing:border-box}
 .bx-lynx-root svg{display:block;max-width:none;overflow:visible}
 .bx-lynx-actor,.bx-lynx-den,.bx-lynx-gift,.bx-lynx-tree,.bx-lynx-snowman.is-visible{pointer-events:auto;cursor:pointer}
-.bx-lynx-actor{width:110px;height:84px;z-index:3}
+.bx-lynx-actor{width:110px;height:84px;z-index:3;border:0;padding:0;background:transparent;overflow:visible;cursor:grab;touch-action:none;-webkit-touch-callout:none}
+.bx-lynx-actor svg{pointer-events:none}
+.bx-lynx-actor.is-held{cursor:grabbing;transform-origin:55px 6px}
+.lynx-lift,.is-held .lynx-flip-group{display:none}
+.is-held .lynx-lift{display:inline}
+.bx-lynx-bubble{width:max-content;max-width:min(220px,calc(100vw - 20px));text-align:center}
+@media(prefers-reduced-motion:no-preference){
+  .is-held .lynx-lift{transform-origin:92px 12px;animation:lynx-sway 1.25s ease-in-out infinite alternate}
+  .is-held .lynx-paw{transform-origin:-22px 54px;animation:lynx-paw .87s ease-in-out infinite alternate}
+}
+@keyframes lynx-sway{from{rotate:-7deg}to{rotate:7deg}}
+@keyframes lynx-paw{from{rotate:-7deg}to{rotate:9deg}}
 .bx-lynx-den{top:auto;bottom:6px;left:12px;width:120px;height:88px}
 .bx-lynx-den[data-side=right]{left:auto;right:12px}
 .bx-lynx-snowman{top:auto;bottom:12px;left:144px;width:60px;height:70px;opacity:0;transition:opacity .25s}
