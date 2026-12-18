@@ -604,6 +604,7 @@
 			) {
 				return this;
 			}
+			this.pageScroller = document.getElementById('page-scroll') || window;
 			this._mountDom();
 			this._syncDenPosition();
 			this._syncSnowfall();
@@ -751,8 +752,8 @@
 		}
 
 		_bindEvents() {
-			global.addEventListener('mousemove', this._boundMouseMove, {
-				passive: true,
+			this.pageScroller.addEventListener('scroll', this._boundScroll, { 
+				passive: true 
 			});
 			global.addEventListener('scroll', this._boundScroll, { passive: true });
 			global.addEventListener('resize', this._boundResize, { passive: true });
@@ -771,8 +772,26 @@
 			this.snowmanEl.addEventListener('click', this._boundSnowmanClick);
 			this.actorEl.addEventListener('click', this._boundActorClick);
 		}
-
+		get _pageX() {
+		    return this.pageScroller === window
+		        ? window.scrollX
+		        : this.pageScroller.scrollLeft;
+		}
+		
+		get _pageY() {
+		    return this.pageScroller === window
+		        ? window.scrollY
+		        : this.pageScroller.scrollTop;
+		}
 		_getDocBounds() {
+			if (this.pageScroller !== window) {
+			    return {
+			        width: this.pageScroller.scrollWidth,
+			        height: this.pageScroller.scrollHeight
+			            + this.pageScroller.getBoundingClientRect().top
+			    };
+			}
+			
 			const docEl = document.documentElement;
 			const body = document.body;
 			return {
@@ -792,16 +811,16 @@
 		_getDenCenter() {
 			const rect = this.denEl.getBoundingClientRect();
 			return {
-				x: rect.left + rect.width * 0.5 + global.scrollX,
-				y: rect.top + rect.height * 0.62 + global.scrollY,
+				x: rect.left + rect.width * 0.5 + this._pageX,
+				y: rect.top + rect.height * 0.62 + this._pageY,
 			};
 		}
 
 		_getSnowmanCenter() {
 			const rect = this.snowmanEl.getBoundingClientRect();
 			return {
-				x: rect.left + rect.width * 0.5 + global.scrollX,
-				y: rect.top + rect.height * 0.7 + global.scrollY,
+				x: rect.left + rect.width * 0.5 + this._pageX,
+				y: rect.top + rect.height * 0.7 + this._pageY,
 			};
 		}
 
@@ -907,11 +926,11 @@
 			this.wishEl.textContent = text;
 			const sx = Math.max(
 				16,
-				Math.min(global.innerWidth - 256, x - global.scrollX - 110),
+				Math.min(global.innerWidth - 256, x - this._pageX - 110),
 			);
 			const sy = Math.max(
 				16,
-				Math.min(global.innerHeight - 90, y - global.scrollY - 64),
+				Math.min(global.innerHeight - 90, y - this._pageY - 64),
 			);
 			this.wishEl.style.transform =
 				'translate3d(' +
@@ -935,8 +954,8 @@
 				p.style.width = size + 'px';
 				p.style.height = size + 'px';
 				p.style.background = color || '#e0f2fe';
-				p.style.left = Math.round(x - global.scrollX) + 'px';
-				p.style.top = Math.round(y - global.scrollY) + 'px';
+				p.style.left = Math.round(x - this._pageX) + 'px';
+				p.style.top = Math.round(y - this._pageY) + 'px';
 				this.rootEl.appendChild(p);
 
 				const angle = Math.random() * Math.PI * 2;
@@ -1122,8 +1141,8 @@
 			const prevY = this.mouse.y;
 			this.mouse.clientX = e.clientX;
 			this.mouse.clientY = e.clientY;
-			this.mouse.x = e.clientX + global.scrollX;
-			this.mouse.y = e.clientY + global.scrollY;
+			this.mouse.x = e.clientX + this._pageX;
+			this.mouse.y = e.clientY + this._pageY;
 			this.mouse.speed = Math.hypot(this.mouse.x - prevX, this.mouse.y - prevY);
 			this.mouse.active = true;
 			this.mouse.lastMoveAt = Date.now();
@@ -1131,15 +1150,15 @@
 		}
 
 		_onScroll() {
-			const offset = `translate3d(${-window.scrollX}px, ${-window.scrollY}px, 0)`;
+			const offset = `translate3d(${-this._pageX}px, ${-this._pageY}px, 0)`;
 
 			this.denEl.style.transform = offset;
 			this.snowmanEl.style.transform = offset;
 			
 			this._markPageActivity();
 			if (this.mouse.active) {
-				this.mouse.x = this.mouse.clientX + global.scrollX;
-				this.mouse.y = this.mouse.clientY + global.scrollY;
+				this.mouse.x = this.mouse.clientX + this._pageX;
+				this.mouse.y = this.mouse.clientY + this._pageY;
 			}
 			if (
 				this.state === 'PEEKING' ||
@@ -1254,10 +1273,10 @@
 			this.lastIdleActionAt = Date.now();
 
 			const bounds = this._getDocBounds();
-			const viewTop = global.scrollY + 110;
+			const viewTop = this._pageY + 110;
 			const viewBottom = Math.min(
 				bounds.height - 70,
-				global.scrollY + global.innerHeight - 60,
+				this._pageY + global.innerHeight - 60,
 			);
 			const targets = [];
 			const count = 3;
@@ -1267,7 +1286,7 @@
 					90,
 					Math.min(
 						bounds.width - 90,
-						global.scrollX +
+						this._pageX +
 							90 +
 							segW * i +
 							Math.random() * Math.max(20, segW - 40),
@@ -1385,7 +1404,7 @@
 				180,
 				Math.min(
 					bounds.height - 50,
-					global.scrollY + global.innerHeight * (0.45 + Math.random() * 0.4),
+					this._pageY + global.innerHeight * (0.45 + Math.random() * 0.4),
 				),
 			);
 			this.mouseHunt = {
@@ -1397,9 +1416,9 @@
 			this.mouseMoundEl.style.display = 'block';
 			this.mouseMoundEl.style.transform =
 				'translate3d(' +
-				Math.round(spotX - 25 - global.scrollX) +
+				Math.round(spotX - 25 - this._pageX) +
 				'px, ' +
-				Math.round(spotY + 11 - global.scrollY) +
+				Math.round(spotY + 11 - this._pageY) +
 				'px, 0)';
 			this._setState('MOUSE_HUNT');
 			this._say('Тсс! Под снегом кто-то шуршит...', 1900);
@@ -1430,8 +1449,8 @@
 				Math.min(bounds.width - 90, this.pos.x + (Math.random() - 0.5) * 320),
 			);
 			const startY = Math.max(
-				global.scrollY + 60,
-				Math.min(global.scrollY + global.innerHeight * 0.45, this.pos.y - 140),
+				this._pageY + 60,
+				Math.min(this._pageY + global.innerHeight * 0.45, this.pos.y - 140),
 			);
 			this.targetFlake = {
 				x: startX,
@@ -1531,7 +1550,7 @@
 						120,
 						Math.min(
 							bounds.height - 45,
-							global.scrollY +
+							this._pageY +
 								global.innerHeight * (0.4 + Math.random() * 0.48),
 						),
 					),
@@ -1655,8 +1674,8 @@
 						this.idleShake = 0;
 						this.snowballCarryEl.style.display = 'none';
 						this.snowballFlyEl.style.display = 'block';
-						st.startX = this.pos.x - global.scrollX;
-						st.startY = this.pos.y - 12 - global.scrollY;
+						st.startX = this.pos.x - this._pageX;
+						st.startY = this.pos.y - 12 - this._pageY;
 						this.audio.play('pounce');
 					}
 				} else if (st.phase === 'FLY') {
@@ -1678,14 +1697,14 @@
 					if (t >= 1) {
 						this.snowballFlyEl.style.display = 'none';
 						this._spawnParticle(
-							global.scrollX + targetX,
-							global.scrollY + targetY,
+							this._pageX + targetX,
+							this._pageY + targetY,
 							'#ffffff',
 							12,
 						);
 						this._spawnParticle(
-							global.scrollX + targetX,
-							global.scrollY + targetY,
+							this._pageX + targetX,
+							this._pageY + targetY,
 							'#bae6fd',
 							8,
 						);
@@ -2040,9 +2059,9 @@
 
 				this.targetFlakeEl.style.transform =
 					'translate3d(' +
-					Math.round(fl.x - 12 - global.scrollX) +
+					Math.round(fl.x - 12 - this._pageX) +
 					'px, ' +
-					Math.round(fl.y - 12 - global.scrollY) +
+					Math.round(fl.y - 12 - this._pageY) +
 					'px, 0) rotate(' +
 					Math.round(fl.phase * 45) +
 					'deg)';
@@ -2104,9 +2123,9 @@
 					const wiggle = Math.sin(mh.timer * 18) * 2;
 					this.mouseMoundEl.style.transform =
 						'translate3d(' +
-						Math.round(mh.spot.x - 25 + wiggle - global.scrollX) +
+						Math.round(mh.spot.x - 25 + wiggle - this._pageX) +
 						'px, ' +
-						Math.round(mh.spot.y + 11 - global.scrollY) +
+						Math.round(mh.spot.y + 11 - this._pageY) +
 						'px, 0)';
 
 					if (dist > 14) {
@@ -2297,14 +2316,14 @@
 			// Обновление позиций ёлочек и подарков относительно скролла
 			for (let i = 0; i < this.placedTrees.length; i++) {
 				const tr = this.placedTrees[i];
-				const tx = Math.round(tr.x - 31 - global.scrollX);
-				const ty = Math.round(tr.y - 54 - global.scrollY);
+				const tx = Math.round(tr.x - 31 - this._pageX);
+				const ty = Math.round(tr.y - 54 - this._pageY);
 				tr.el.style.transform = 'translate3d(' + tx + 'px, ' + ty + 'px, 0)';
 			}
 			for (let i = 0; i < this.placedGifts.length; i++) {
 				const gf = this.placedGifts[i];
-				const gx = Math.round(gf.x - 22 - global.scrollX);
-				const gy = Math.round(gf.y - 26 - global.scrollY);
+				const gx = Math.round(gf.x - 22 - this._pageX);
+				const gy = Math.round(gf.y - 26 - this._pageY);
 				gf.el.style.transform = 'translate3d(' + gx + 'px, ' + gy + 'px, 0)';
 			}
 
@@ -2322,8 +2341,8 @@
 				this.state === 'THROW_SNOWBALL'
 					? this.idleHopY
 					: 0;
-			const x = Math.round(this.pos.x - 55 + shakeX - global.scrollX);
-			const y = Math.round(this.pos.y - 46 + hopY - global.scrollY);
+			const x = Math.round(this.pos.x - 55 + shakeX - this._pageX);
+			const y = Math.round(this.pos.y - 46 + hopY - this._pageY);
 			const tilt = this.actorTiltDeg
 				? ' rotate(' + this.actorTiltDeg.toFixed(1) + 'deg)'
 				: '';
@@ -2788,9 +2807,9 @@
 				this.snowballCarryEl
 			) {
 				const ballX = Math.round(
-					this.pos.x + this.facing * 32 - 9 - global.scrollX,
+					this.pos.x + this.facing * 32 - 9 - this._pageX,
 				);
-				const ballY = Math.round(this.pos.y + 6 + hopY - global.scrollY);
+				const ballY = Math.round(this.pos.y + 6 + hopY - this._pageY);
 				this.snowballCarryEl.style.transform =
 					'translate3d(' + ballX + 'px, ' + ballY + 'px, 0)';
 			}
@@ -2801,9 +2820,9 @@
 				this.treeCarryEl
 			) {
 				const trX = Math.round(
-					this.pos.x + this.facing * 26 - 18 - global.scrollX,
+					this.pos.x + this.facing * 26 - 18 - this._pageX,
 				);
-				const trY = Math.round(this.pos.y - 26 + hopY - global.scrollY);
+				const trY = Math.round(this.pos.y - 26 + hopY - this._pageY);
 				this.treeCarryEl.style.transform =
 					'translate3d(' + trX + 'px, ' + trY + 'px, 0)';
 			}
@@ -2813,9 +2832,9 @@
 				const wiggle = mh.phase === 'STALK' ? Math.sin(mh.timer * 18) * 2 : 0;
 				this.mouseMoundEl.style.transform =
 					'translate3d(' +
-					Math.round(mh.spot.x - 25 + wiggle - global.scrollX) +
+					Math.round(mh.spot.x - 25 + wiggle - this._pageX) +
 					'px, ' +
-					Math.round(mh.spot.y + 11 - global.scrollY) +
+					Math.round(mh.spot.y + 11 - this._pageY) +
 					'px, 0)';
 			}
 
@@ -2824,8 +2843,8 @@
 					this.state === 'PEEKING' || this.state === 'HIDDEN_IN_DEN'
 						? this._getDenCenter()
 						: this.pos;
-				const screenAnchorX = anchor.x - global.scrollX;
-				const screenAnchorY = anchor.y - global.scrollY;
+				const screenAnchorX = anchor.x - this._pageX;
+				const screenAnchorY = anchor.y - this._pageY;
 				const onScreen =
 					screenAnchorY > -70 && screenAnchorY < global.innerHeight + 70;
 				this.bubbleEl.style.visibility = onScreen ? 'visible' : 'hidden';
@@ -2860,7 +2879,7 @@
 			this._clearAllGifts();
 			if (this.audio) this.audio.close();
 			global.removeEventListener('mousemove', this._boundMouseMove);
-			global.removeEventListener('scroll', this._boundScroll);
+			this.pageScroller.removeEventListener('scroll', this._boundScroll);
 			global.removeEventListener('resize', this._boundResize);
 			global.removeEventListener('mousedown', this._boundPageActivity);
 			global.removeEventListener('keydown', this._boundPageActivity);
